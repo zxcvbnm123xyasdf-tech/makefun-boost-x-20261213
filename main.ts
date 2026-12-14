@@ -12,5 +12,6 @@ for (const p of data.posts) {
   if (!/^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(p)) throw new Error("bad post url: " + p);
 }
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/POSTS.json", JSON.stringify({ posts: data.posts }, null, 2) + "\n");
-console.log("wrote", data.posts.length, "posts");
+const posts = [...new Set(data.posts)];
+writeFileSync("/output/POSTS.json", JSON.stringify({ posts }, null, 2) + "\n");
+console.log("wrote", posts.length, "posts");
